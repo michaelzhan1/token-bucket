@@ -1,7 +1,12 @@
 package main
 
-import "fmt"
+import "github.com/michaelzhan1/token-bucket/internal/server"
 
 func main() {
-	fmt.Println("hello there")
+	s := server.NewServer(server.ServerConfig{
+		Capacity: 5,
+		Rate:     1,
+	})
+
+	s.Start(8080)
 }
